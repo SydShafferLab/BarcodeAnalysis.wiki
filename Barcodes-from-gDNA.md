@@ -17,7 +17,7 @@ NOTE: If you have already installed this file on the cluster and compiled starch
  10. enter `cd /home/<username>/BarcodeAnalysis/` replacing <username> with your PMACS username. (tip: to get paths of folders I usually right click on them in cyberduck, select "copy URL", and select either choice, and keep everything after ".edu")
  11. now set up your virtual environment by entering the line `python -m virtualenv bcenv`
  12. next activate your virtual environment by entering `source /home/<username>/BarcodeAnalysis/bcenv/bin/activate`, replacing <username> with your PMACS username
- 13. we can now install the necessary packages in this environment by running: `pip install -r /home/<username>/BarcodeAnalysis/requirements.txt`, replacing <username> with your PMACS username
+ 13. we can now install the necessary packages in this environment by running: `pip install -r /home/<username>/BarcodeAnalysis/ExtractgDNABarcodes/requirements.txt`, replacing <username> with your PMACS username
  14. Your virtual environment is now ready. If you ever want to leave the virtual environment simply enter `deactivate`, every time you want to active the environment enter: `source /home/<username>/BarcodeAnalysis/bcenv/bin/activate`
 
 
@@ -41,6 +41,6 @@ Based on which primers were used, we recommend specifying the number of "stagger
   ## Running barcode detection
  1. Open a terminal window and sign into your pmacs by running the line `ssh <username>@consign.pmacs.upenn.edu` (replacing <username> with your PMACS username) hit enter, and then enter your PMACS password and hit enter
  2. Now activate a node on the cluster by running the command `bsub -Is bash`
- 3. Next activate the line `bsub -e Error.e -o Output.o sh /home/<username>/BarcodeAnalysis/ExtractBarcodePipeline.sh` replacing "PATH" with the correct directory to your edited ExtractBarcodePipeline.sh file which should be in your project folder.
+ 3. Next activate the line `bsub -e Error.e -o Output.o sh /home/<username>/BarcodeAnalysis/ExtractgDNABarcodes/ExtractBarcodePipeline.sh` replacing "PATH" with the correct directory to your edited ExtractBarcodePipeline.sh file which should be in your project folder.
  4. The full barcode counting pipeline should now run without the need for any more input.
  5. Once complete you should find a file in "/path/to/project/folder/repo/analyzed/sample_name/starcode/" that contains the seqeunce of the barcodes in the first column, and how many times that barcode was seen in that sample in the second column. You can download these files and use them for further analysis.
