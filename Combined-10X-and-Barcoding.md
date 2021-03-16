@@ -36,7 +36,7 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 
 
 ## Modify R2 in the Lineage Barcode FASTQ Files
-1. The first step is make a copy of the PrepBarcodesForCellRanger.py file which which you can find in the "Extract10xBarcodes" folder of this repository and put it in the directory you are working in. Then open up this file and change all the paths and parameters   in the user defined parameters section of the script and save the file on the cluster.
+1. The first step is make a copy of the PrepBarcodesForCellRanger.py file which you can find in the "Extract10xBarcodes" folder of this repository and put it in the directory you are working in. Then open up this file and change all the paths and parameters   in the user defined parameters section of the script and save the file on the cluster.
 4. To run the PrepBarcodesForCellRanger.py script, activate a node by entering `bsub -Is bash`. Then activate the needed virtual environment by running `source /home/<username>/BarcodeAnalysis/10xbc/bin/activate`, and finally run `python /path/to/PrepBarcodesForCellRanger.py`. once this is done running you should have a folder called cellRanger_inputs which contains a file with all the modified fastq files, as well as a FeatureReference.csv file needed for the next step.
 
 ## Create Count Matrices
