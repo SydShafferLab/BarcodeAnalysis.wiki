@@ -33,9 +33,33 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 2. Once you have made all the files you can run them by first activating a node on the cluster by running `bsub -Is bash` and then run this line for each sequencing run `bsub < /path/to/mkfastq.sh`. These should run for a while as they generate fastqs.
 
 
-## Modify R2 in the Lineage Barcode FASTQ Files
-1. The first step is make a copy of the PrepBarcodesCellRanger.py file which you can find in the "Extract10xBarcodes" folder of this repository and put it in the directory you are working in. Then open up this file and change all the paths and parameters   in the user defined parameters section of the script and save the file on the cluster.
-4. To run the PrepBarcodesCellRanger.py script, activate a node by entering `bsub -Is bash`. Then activate the needed virtual environment by running `source /home/<username>/BarcodeAnalysis/Extract10xBarcodes/bcEnv/bin/activate`, and finally run `python /path/to/PrepBarcodesCellRanger.py`. once this is done running you should have a folder called cellRanger_inputs which contains a file with all the modified fastq files, as well as a FeatureReference.csv file needed for the next step.
+## Get barcode metrics
+1. To make sure we extract the most confidently identified barcodes we start by generating some plots to help guide what inputs to use when extracting the barcodes. All paths and variables than can be changed are located in the paths_and_variables.json file (located here: /home/<username>/BarcodeAnalysis/ExtractBarcodes/paths_and_variables.json)
+2.The first step to generating these metrics is to fill out this paths_and_variables.json file. The inputs are mostly explained in this file and give an example path of where things are likely located. Here is the inputs asked for in the order they appear in the file: 
+
+**starcode_path:** The path to the starcode folder
+
+**Fastqfolder10x:** The path to the folder containing all the different 10x sample folders and their FASTQs (if FASTQs were generated will cellranger the path should look something like:"/project/shafferslab/Guillaume/10X_exp1_reanalysis/20190808_10X1_BC_r1_r2_seq1_fastq/outs/fastq_path/10x")
+
+**FastqfoldergDNA:** this is the same as above but giving the path to the gDNA fastqs instead of the 10X fastqs. If you don't have gDNA data input ""
+
+**Outfolder:** folder where all outputs for extracting barcodes are saved
+
+**barcodeSource:** Input if you are analyzing only 10x barcodes ("10x"), only gDNA barcodes ("gDNA"), or both "both"
+
+**strtseq:** This is the sequence that is common before all barcodes. you should not have to change this if you are using the original barcodes designed by Ben Emert.
+
+**strtseq_revcomp:** This is just the reverse complement of strtseq entered above
+
+**bclen:** Ignore for now, leave input as 70
+
+**sc_mm:** Ignore for now, leave input as 8
+
+**startseqMatch:** ignore for now, leave input as 70
+
+**num_of_barcodes_to_use:** this is the number of barcodes used to calculate Levantine distances depending on the metrics you use. we suggest using an input of ~500 doing may slightly increase the accuracy of the test results, but will increase the length of time it will take to generate the metric plots.
+
+**GSAMP:** Define which samples should be run together in starcode (any samples that could contain cells from the same lineage should be grouped together in a list within the GSAMP list(see example in the paths_and_variables.json file). NOTE: names used here should match the names that will be assinged to samples in line 229 and 250 in the step3.py script (should be everything before lane (_L0)).
 
 ## Create Count Matrices
 To generate count matrices form this data we now need to run cellranger count with feature barcodes as described here: https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/using/feature-bc-analysis.
