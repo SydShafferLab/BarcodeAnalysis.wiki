@@ -61,6 +61,10 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 
 **GSAMP:** Define which samples should be run together in starcode (any samples that could contain cells from the same lineage should be grouped together in a list within the GSAMP list(see example in the paths_and_variables.json file). NOTE: names used here should match the names that will be assinged to samples in line 229 and 250 in the step3.py script (should be everything before lane (_L0)).
 
+3. make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a node (run: `sub -Is bash` if not) and the run the first step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to subtute in your user name for <username>
+
+4. Once the above is done running run the next step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step2_optional.py` making sure to subtute in your user name for <username>
+
 ## Create Count Matrices
 To generate count matrices form this data we now need to run cellranger count with feature barcodes as described here: https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/using/feature-bc-analysis.
 1. The first step is to create a library.csv for each sample. The first columns of this file contains the paths to the fastq files of each run that contained a given samples, the second column has the name of the sample, the last column indicates if that row are reads for "Gene Expression" or if they are from the lineage barcodes in which case you enter "Custom". An example of this file is in this repository in the "Extract10xBarcodes/ExampleFiles" folder.
