@@ -61,7 +61,7 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 
 **GSAMP:** Define which samples should be run together in starcode (any samples that could contain cells from the same lineage should be grouped together in a list within the GSAMP list(see example in the paths_and_variables.json file). NOTE: names used here should match the names that will be assinged to samples in line 229 and 250 in the step3.py script (should be everything before lane (_L0)).
 
-3. make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a node (run: `sub -Is bash` if not) and the run the first step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to subtute in your user name for <username>
+3. make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a node (run: `bsub -Is bash` if not) and the run the first step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to subtute in your user name for <username>
 
 4. Once the above is done running run the next step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step2_optional.py` making sure to subtute in your user name for <username>
 
