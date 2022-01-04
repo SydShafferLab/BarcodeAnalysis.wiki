@@ -61,9 +61,9 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 
 **GSAMP:** Define which samples should be run together in starcode (any samples that could contain cells from the same lineage should be grouped together in a list within the GSAMP list(see example in the paths_and_variables.json file). NOTE: names used here should match the names that will be assinged to samples in line 229 and 250 in the step3.py script (should be everything before lane (_L0)).
 
-3. make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a node (run: `bsub -Is bash` if not) and the run the first step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to subtute in your user name for <username>
+3. Make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a sub node (run: `bsub -Is bash` if not) and that you are currently in the directory containing the paths_and_variables.json file you want to use. For example, if you did not move the paths_and_variables.json file you need to be in the directory /home/<username>/BarcodeAnalysis/ExtractBarcodes/. To run the first step enter the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to substitute in your user name for <username>.
 
-4. Once the above is done running run the next step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step2_optional.py` making sure to subtute in your user name for <username>
+4. Once the above is done running run the next step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step2_optional.py` making sure to substitute in your user name for <username>
 
 ## Create Count Matrices
 To generate count matrices form this data we now need to run cellranger count with feature barcodes as described here: https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/using/feature-bc-analysis.
