@@ -34,6 +34,8 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 
 
 ## Get barcode metrics
+NOTE: you only need to run the steps outlined in this section once per sample. If you already have these results skip to the "Run Barcode Extraction" section below.
+
 1. To make sure we extract the most confidently identified barcodes we start by generating some plots to help guide what inputs to use when extracting the barcodes. All paths and variables than can be changed are located in the paths_and_variables.json file (located here: /home/<username>/BarcodeAnalysis/ExtractBarcodes/paths_and_variables.json)
 2.The first step to generating these metrics is to fill out this paths_and_variables.json file. The inputs are mostly explained in this file and give an example path of where things are likely located. Here is the inputs asked for in the order they appear in the file: 
 
@@ -64,6 +66,22 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 3. Make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a sub node (run: `bsub -Is bash` if not) and that you are currently in the directory containing the paths_and_variables.json file you want to use. For example, if you did not move the paths_and_variables.json file you need to be in the directory /home/<username>/BarcodeAnalysis/ExtractBarcodes/. To run the first step enter the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to substitute in your user name for <username>.
 
 4. Once the above is done running run the next step by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step2_optional.py` making sure to substitute in your user name for <username>
+
+## Run Barcode Extraction
+
+1. Using the plots generated above we can now decide on the final values we want to use to extract barcodes. NOTE: you only need to run the steps outlined in "Get barcode metrics" once per sample.
+
+2. The first value to decide on is to select how much of the barcode you want to use in your analysis. This is the "bclen" parameter in the paths_and_variables.json file. To do this look at the LV_distance plots generated in the Get barcode metrics section (these can be found in the following path: /output/path/specified/in/paths_and_variables.json/check_barcodes/LV_distance). Look for what length allows you to easily see a difference between barcodes that are the same and those that are different. This means that you should be able to see a small distribution that has very small levenshtein distances and then a bigger one with large levenshtein distances. Usually this will be the largest barcode size (70) unless there are significant read quality issues at the end of the sequence. Input what ever you decide for bclen in the paths_and_variables.json file.
+
+3.The next parameter to decide is how many mistakes to allow between barcodes and still call them the same barcode. This is the "sc_mm" parameter in the paths_and_variables.json file. To figure out the value of this parameter look at the same LC_distance histogram we used in step 2 above, but only look at the ones that correspond the the barcode length you selected. The value you want to select here is the highest Levenshtein distance in the first small distribution, this is usually around 8. Input what ever you decide for sc_mm in the paths_and_variables.json file.
+
+4. The last parameter to decide on is how many mismatches in the start sequence (the sequence that identifies the start of a barcode). This is the "startseqMatch" parameter in the paths_and_variables.json file. To figure this out look at the Match_to_StartSeq plots generated in the Get barcode metrics section (these can be found in the following path: /output/path/specified/in/paths_and_variables.json/check_barcodes/Match_to_StartSeq). Based on this plot select the percent match that you believe is accurately detecting start sequences without sacrificing too much data (there is no clear way to select the best value). Input what ever you decide for startseqMatch in the paths_and_variables.json file.
+
+5. Make sure you have properly saved your selected values in the paths_and_variables.json file before moving to the next step.
+
+6. We can now extract the barcode by running script3.py. Make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a sub node (run: `bsub -Is bash` if not) and that you are currently in the directory containing the paths_and_variables.json file you want to use. For example, if you did not move the paths_and_variables.json file you need to be in the directory /home/<username>/BarcodeAnalysis/ExtractBarcodes/. To run the first step enter the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step3.py` making sure to substitute in your user name for <username>.
+7. Once done you should find the outputs needed to run cell ranger in the folder: /output/path/specified/in/paths_and_variables.json/check_barcodes/CellRanger_inputs. We suggest using the FeatureReference_filtered.csv when running starcode as this removes barcodes with a lot of base repeats, which shouldn't exist in the barcode library, and there for are unlikely to be real barcodes.
+
 
 ## Create Count Matrices
 To generate count matrices form this data we now need to run cellranger count with feature barcodes as described here: https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/using/feature-bc-analysis.
