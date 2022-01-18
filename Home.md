@@ -38,7 +38,7 @@ Here I walk through how to generate the fastq files from the raw sequencing data
 ### For gDNA
 1. For the gDNA we can't use cellranger to make our fastqs and instead need to use bcl2fastq. To do this we need the bcl2fastq.sh file which contains the command to run bcl2fastq and gDNA_BC_samplesheet.csv which contains the names of the samples and their respective indices (you can find examples of this file in the directory: "ExtractBarcodes/ExampleFiles". In the bcl2fastq you will need to change paths for where the inputs are and where you want the fastqs to be output. In the sample sheet enter the read lengths (usually 151 for gDNA barcodes) in the [Reads] section. In the [Data] section under Sample_ID enter all the sample names (I recommend naming the gDNA_<name of sample>) as well as the reverse complement of the i7 in the column named "index" and the revers complement of the i5 in the column named index2.
 
-2. To run bcl2fast enter sub < /path/to/bcl2fastq.sh
+2. To run bcl2fast enter `bsub < /path/to/bcl2fastq.sh`
 
 ## Get barcode metrics
 NOTE: you only need to run the steps outlined in this section once per sample. If you already have these results skip to the "Run Barcode Extraction" section below.
