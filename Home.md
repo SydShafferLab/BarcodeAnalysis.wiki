@@ -70,7 +70,7 @@ NOTE: you only need to run the steps outlined in this section once per sample. I
 
 **GSAMP:** Define which samples should be run together in starcode (any samples that could contain cells from the same lineage should be grouped together in a list within the GSAMP list(see example in the paths_and_variables.json file). NOTE: names used here should match the names that will be assinged to samples in line 229 and 250 in the step3.py script (should be everything before lane (_L0)).
 
-**spike_in_added:** Does your sample contain spike-ins "yes" or "no". If "no" ignore 'spike_in_seqs','spike_in_value' and 'spike_in_color'. If "yes" fill out 'spike_in_seqs','spike_in_value' and 'spike_in_color'. The order of 'spike_in_seqs' has to match 'spike_in_value' and what ever color you picked for 'spike_in_color'.
+**spike_in_added:** Does your sample contain spike-ins "yes" or "no". If "no" ignore the rest of the variables:'spike_in_seqs','spike_in_value' and 'spike_in_color'. If "yes" fill out 'spike_in_seqs','spike_in_value' and 'spike_in_color'. The order of 'spike_in_seqs' has to match 'spike_in_value' and what ever color you picked for 'spike_in_color'.
 
 **spike_in_seqs:** A list of known spike-in sequences without the startseq
 
