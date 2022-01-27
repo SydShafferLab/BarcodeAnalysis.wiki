@@ -70,6 +70,14 @@ NOTE: you only need to run the steps outlined in this section once per sample. I
 
 **GSAMP:** Define which samples should be run together in starcode (any samples that could contain cells from the same lineage should be grouped together in a list within the GSAMP list(see example in the paths_and_variables.json file). NOTE: names used here should match the names that will be assinged to samples in line 229 and 250 in the step3.py script (should be everything before lane (_L0)).
 
+**spike_in_added:** Does your sample contain spike-ins "yes" or "no". If "no" ignore 'spike_in_seqs','spike_in_value' and 'spike_in_color'. If "yes" fill out 'spike_in_seqs','spike_in_value' and 'spike_in_color'. The order of 'spike_in_seqs' has to match 'spike_in_value' and what ever color you picked for 'spike_in_color'.
+
+**spike_in_seqs:** A list of known spike-in sequences without the startseq
+
+**spike_in_value:** A list with the number of cells added for each sequence in 'spike_in_seqs'.
+
+**spike_in_color:** A list with a specific color for each sequence in 'spike_in_seqs'.
+
 3. Make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a sub node (run: `bsub -Is bash` if not) and that you are currently in the directory containing the paths_and_variables.json file you want to use. For example, if you did not move the paths_and_variables.json file you need to be in the directory `cd /home/<username>/BarcodeAnalysis/ExtractBarcodes/`. To run the first step enter the line `bsub -e step1.e -o step1.o -M 256000 python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step1_optional.py` making sure to substitute in your user name for <username>.
 
 4. Once the above is done running run the next step by entering the line `bsub -e step2.e -o step2.o -M 256000 python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step2_optional.py` making sure to substitute in your user name for <username>
@@ -87,8 +95,10 @@ NOTE: you only need to run the steps outlined in this section once per sample. I
 5. Make sure you have properly saved your selected values in the paths_and_variables.json file before moving to the next step.
 
 6. We can now extract the barcode by running script3.py. Make sure your are in the environment bcEnv (if not activate it by running: `source /home/<username>/BarcodeAnalysis/bcEnv/bin/activate` with your username) and on a sub node (run: `bsub -Is bash` if not) and that you are currently in the directory containing the paths_and_variables.json file you want to use. For example, if you did not move the paths_and_variables.json file you need to be in the directory `cd /home/<username>/BarcodeAnalysis/ExtractBarcodes/`. To run the first step enter the line `bsub -e step3.e -o step3.o -M 256000 python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step3.py` making sure to substitute in your user name for <username>.
-7. Once done you should find the outputs needed to run cell ranger in the folder: /output/path/specified/in/paths_and_variables.json/check_barcodes/CellRanger_inputs. We suggest using the FeatureReference_filtered.csv when running starcode as this removes barcodes with a lot of base repeats, which shouldn't exist in the barcode library, and there for are unlikely to be real barcodes.
 
+7. -Optional- Once Step3.py is done running, we can analyze the barcodes collapsed by starcode between samples in GSAMP. Run Step4 by entering the line `python /home/<username>/BarcodeAnalysis/ExtractBarcodes/Scripts/Step4_optional.py` making sure to substitute in your user name for <username>.
+
+8. Once done you should find the outputs needed to run cell ranger in the folder: /output/path/specified/in/paths_and_variables.json/check_barcodes/CellRanger_inputs. We suggest using the FeatureReference_filtered.csv when running starcode as this removes barcodes with a lot of base repeats, which shouldn't exist in the barcode library, and there for are unlikely to be real barcodes.
 
 ## Create Count Matrices
 To generate count matrices form this data we now need to run cellranger count with feature barcodes as described here: https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/using/feature-bc-analysis.
